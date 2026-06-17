@@ -1,0 +1,49 @@
+@model ClassRegistration.Models.GSUClass
+
+<h2>Add / Edit Class</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="CourseId" />
+
+    <div class="mb-3">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Number"></label>
+        <input asp-for="Number" class="form-control" />
+        <span asp-validation-for="Number" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Department"></label>
+        <select asp-for="Department"
+                asp-items="ViewBag.Departments"
+                class="form-control">
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Credit"></label>
+        <input asp-for="Credit" class="form-control" />
+        <span asp-validation-for="Credit" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Capacity"></label>
+        <input asp-for="Capacity" class="form-control" />
+        <span asp-validation-for="Capacity" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Save
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

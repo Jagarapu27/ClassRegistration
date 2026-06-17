@@ -1,0 +1,36 @@
+@model List<ClassRegistration.Models.GSUClass>
+
+<h2>Class Registration</h2>
+
+<p>
+    <a asp-action="Add">Add New Class</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Class Name</th>
+            <th>Class Number</th>
+            <th>Department</th>
+            <th>Credit Hour</th>
+            <th>Capacity</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Name</td>
+                <td>@c.Number</td>
+                <td>@c.Department</td>
+                <td>@c.Credit</td>
+                <td>@c.Capacity</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@c.CourseId">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@c.CourseId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
